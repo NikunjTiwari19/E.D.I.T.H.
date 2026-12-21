@@ -13,9 +13,9 @@ def main():
         if query:
             query = query.lower().strip()
 
-            if 'date' in query and 'time' in query:
-                result = get_date_time()
-                speak(get_date_time())
+            if 'date' in query or 'time' in query:
+                result = get_date_time(query)
+                speak(result)
 
             elif 'calculate' in query:
                 speak("Sure! Please provide the expression.")
@@ -32,12 +32,9 @@ def main():
                 except ValueError:
                     speak("Invalid input.")
 
-            elif 'open' in query:
-                speak("Sure! Which application would you like to open?")
-                app_name = listen()
-
+            elif 'launch' in query or 'open' in query:
+                app_name = query
                 if app_name:
-                    speak("I heard " + app_name)
                     open_application(app_name)
                     speak("Your application has been opened.")
 
@@ -55,9 +52,10 @@ def main():
 
             elif 'send whatsapp message' in query:
                 speak("Sure! Please provide the receiver's phone number, the message, and the time to send it.")
-                receiver_phone_number = input("Receiver's Phone Number: ")
-                message = input("Message: ")
-                time_input = input("Time to Send (HH:MM, 24-hour format): ")
+                
+                receiver_phone_number = listen()
+                message = listen()
+                time_input = listen()
                 try:
                     hour, minute = map(int, time_input.split(":"))
                     speak(send_whatsapp_message(receiver_phone_number, message, hour, minute))

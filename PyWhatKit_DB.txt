@@ -1,0 +1,10 @@
+Date: 20/12/2026
+Time: 19:30
+Phone Number: +917987128121
+Message: hello
+--------------------
+Date: 21/12/2026
+Time: 10:57
+Phone Number: +91798723 2430
+Message: this is a testing message from Eid AI and we are just testing if the WhatsApp message transfer automation is working properly or not
+--------------------

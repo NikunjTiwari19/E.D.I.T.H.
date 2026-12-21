@@ -7,22 +7,27 @@ import datetime
 from voice_output import speak
 
 
-def get_date_time():
+def get_date_time(query):
     now = datetime.datetime.now()
     date_str = now.strftime("%A, %d %B %Y")
     time_str = now.strftime("%I:%M %p")
-    return f"Today is {date_str} and the time is {time_str}."
+    if "date" in query and "time" in query:
+        return f"Today is {date_str}. and the time is {time_str}."
+    elif "date" in query:
+        return f"Today is {date_str}."
+    elif "time" in query:
+        return f"Current time is {time_str}."
 
 
 def greet_user():
     now = datetime.datetime.now()
     hour = now.hour
     if 5 <= hour < 12:
-        speak("Good morning Sir! I'm Jarvis, your personal assistant. How can I help you today?")
+        speak("Good morning Sir!")
     elif 12 <= hour < 17:
-        speak("Good afternoon Sir! I'm Jarvis, your personal assistant. How can I help you today?")
+        speak("Good afternoon Sir!")
     else:
-        speak("Good evening Sir! I'm Jarvis, your personal assistant. How can I help you today?")
+        speak("Good evening Sir!")
 
 
 def calculator(query):
@@ -41,13 +46,18 @@ def show_calendar(year, month):
 
 
 def open_application(app_name):
+    applications = {
+                    "google" : "https://www.google.com",
+                    "youtube" : "https://www.youtube.com",
+                    "whatsapp" : "https://web.whatsapp.com",
+                    "instagram" : "https://instagram.com"
+                    }
     app_name = app_name.lower()
-    if app_name == "google":
-        web.open("https://www.google.com")
-    elif app_name == "whatsapp":
-        web.open("https://web.whatsapp.com")
-    elif app_name == "youtube":
-        web.open("https://www.youtube.com")
+    
+    for app in applications:
+        if app in app_name:
+            web.open(applications[app])
+            return True
     else:
         speak("Application not found or not supported.")
 
